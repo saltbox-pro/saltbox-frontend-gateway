@@ -44,6 +44,7 @@ export const ServiceInstanceItem = ({
   isDeleting,
 }: ServiceInstanceItemProps) => {
   const { t } = useTranslation();
+  const { t: tCommon } = useTranslation("common");
 
   return (
     <div className={styles.instanceCard}>
@@ -99,8 +100,8 @@ export const ServiceInstanceItem = ({
             title={t("general.delete-instance")}
             description={t("general.are-you-sure-delete-instance")}
             onConfirm={onDelete}
-            okText={t("general.yes")}
-            cancelText={t("general.no")}
+            okText={tCommon("actions.yes")}
+            cancelText={tCommon("actions.no")}
           >
             <Button
               danger
@@ -108,7 +109,7 @@ export const ServiceInstanceItem = ({
               disabled={isOnly || isDeleting}
               loading={isDeleting}
             >
-              {t("general.delete")}
+              {tCommon("actions.delete")}
             </Button>
           </Popconfirm>
         </div>

@@ -35,6 +35,7 @@ const notifyModulesReloading = (title: string) => {
 
 export const ServiceListPage = observer(() => {
   const { t } = useTranslation();
+  const { t: tCommon } = useTranslation("common");
   const [store] = useState(() => new ServicesStore());
   const [modal, contextHolder] = Modal.useModal();
 
@@ -60,8 +61,8 @@ export const ServiceListPage = observer(() => {
         content: service.enabled
           ? t("general.are-you-sure-disable-service")
           : t("general.are-you-sure-enable-service"),
-        okText: t("general.confirm"),
-        cancelText: t("general.cancel"),
+        okText: tCommon("actions.confirm"),
+        cancelText: tCommon("actions.cancel"),
         onOk() {
           return runMutation({
             run: () => store.toggleService(service),
@@ -74,7 +75,7 @@ export const ServiceListPage = observer(() => {
         },
       });
     },
-    [modal, t, store]
+    [modal, t, tCommon, store]
   );
 
   const handleDeleteService = useCallback(
@@ -125,7 +126,7 @@ export const ServiceListPage = observer(() => {
             loading={store.isLoading}
             onClick={() => store.loadServices()}
           >
-            {t("general.refresh")}
+            {tCommon("actions.refresh")}
           </Button>
         </div>
 

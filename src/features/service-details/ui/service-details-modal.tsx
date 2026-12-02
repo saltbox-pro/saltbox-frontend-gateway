@@ -61,6 +61,7 @@ export const ServiceDetailsModal = ({
   isInstanceDeleting,
 }: ServiceDetailsModalProps) => {
   const { t } = useTranslation();
+  const { t: tCommon } = useTranslation("common");
   const [modal, contextHolder] = Modal.useModal();
 
   const basicInfoItems = [
@@ -111,7 +112,7 @@ export const ServiceDetailsModal = ({
         onCancel={onClose}
         footer={[
           <Button key="close" onClick={onClose}>
-            {t("general.close")}
+            {tCommon("actions.close")}
           </Button>,
         ]}
         width={900}
@@ -126,7 +127,7 @@ export const ServiceDetailsModal = ({
                 items: [
                   {
                     key: "toggle",
-                    label: service.enabled ? t("general.disable") : t("general.enable"),
+                    label: service.enabled ? tCommon("actions.disable") : tCommon("actions.enable"),
                     className: styles.sectionTitleActionsToggle,
                     disabled: isToggleLoading || isDeleteServiceLoading,
                     onClick: () => onToggle(service),
@@ -141,13 +142,13 @@ export const ServiceDetailsModal = ({
                         title: t("general.delete-service"),
                         icon: null,
                         content: t("general.are-you-sure-delete-service"),
-                        okText: t("general.delete"),
+                        okText: tCommon("actions.delete"),
                         okType: "danger",
                         okButtonProps: {
                           danger: true,
                           type: "primary",
                         },
-                        cancelText: t("general.cancel"),
+                        cancelText: tCommon("actions.cancel"),
                         onOk() {
                           return onDelete(service);
                         },
