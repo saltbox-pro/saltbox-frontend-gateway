@@ -63,7 +63,7 @@
     "@babel/plugin-proposal-class-properties": "7.18.6",
     "@babel/plugin-proposal-decorators": "7.28.0",
     "@saltbox/saltbox-frontend-common": "^0.8.7",
-    "@saltbox/saltbox-gateway-api-client": "0.3.0-e40d7169b74d719e1fe798d11364768c99f85a76",
+    "@saltbox/saltbox-gateway-api-client": "0.4.0-795d988355146e981c6359a5b8914b844a456046",
     "antd": "5.29.3",
     "copy-webpack-plugin": "^13.0.1",
     "css-loader": "^7.1.2",

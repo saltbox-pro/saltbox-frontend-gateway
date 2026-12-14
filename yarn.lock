@@ -1783,10 +1783,10 @@
     react-querybuilder "^8.11.1"
     react-transition-group "^4.4.5"
 
-"@saltbox/saltbox-gateway-api-client@0.3.0-e40d7169b74d719e1fe798d11364768c99f85a76":
-  version "0.3.0-e40d7169b74d719e1fe798d11364768c99f85a76"
-  resolved "https://dev.saltbox.pro/api/v4/projects/44/packages/npm/@saltbox/saltbox-gateway-api-client/-/@saltbox/saltbox-gateway-api-client-0.3.0-e40d7169b74d719e1fe798d11364768c99f85a76.tgz#736059ddb8de0d6415dd86d13d2287846606c2e0"
-  integrity sha1-c2BZ3bjeDWQV3YbRPSKHhGYGwuA=
+"@saltbox/saltbox-gateway-api-client@0.4.0-795d988355146e981c6359a5b8914b844a456046":
+  version "0.4.0-795d988355146e981c6359a5b8914b844a456046"
+  resolved "https://dev.saltbox.pro/api/v4/projects/44/packages/npm/@saltbox/saltbox-gateway-api-client/-/@saltbox/saltbox-gateway-api-client-0.4.0-795d988355146e981c6359a5b8914b844a456046.tgz#27107d59dee28bcdf48432e4e08f2e111e15d2a9"
+  integrity sha1-JxB9Wd7ii830hDLk4I8uER4V0qk=
 
 "@sinonjs/commons@^1.7.0":
   version "1.8.6"
