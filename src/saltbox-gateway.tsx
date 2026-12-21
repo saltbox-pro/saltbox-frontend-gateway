@@ -1,4 +1,8 @@
-import { createSingleSpaErrorBoundary } from "@saltbox/saltbox-frontend-common";
+import {
+  createSingleSpaErrorBoundary,
+  type HostModuleInit,
+  type SaltboxModule,
+} from "@saltbox/saltbox-frontend-common";
 import { autorun, runInAction } from "mobx";
 import React from "react";
 import ReactDOMClient from "react-dom/client";
@@ -17,6 +21,24 @@ const lifecycles = singleSpaReact({
   domElementGetter: () => document.getElementById("app-container"),
 });
 
+const init: HostModuleInit = (authStore, services, localeStore, pluginsStore) => {
+  appStore.init(authStore, pluginsStore);
+  runInAction(() => {
+    for (const service of services) {
+      envStore.services.set(service.service_name, service.env);
+    }
+    if (!envStore.services.has("gateway")) {
+      envStore.services.set("gateway", {
+        api_base_path: "",
+        ws_server_url: null,
+      });
+    }
+  });
+  autorun(() => {
+    i18nStore.setLanguage(localeStore.currentLocale);
+  });
+};
+
 export const saltboxModule = {
   singleSpaLifecycle: lifecycles,
   name: "saltbox-frontend-gate",
@@ -34,21 +56,5 @@ export const saltboxModule = {
       },
     ],
   },
-  init: (authStore, services, localeStore, pluginsStore) => {
-    appStore.init(authStore, pluginsStore);
-    runInAction(() => {
-      for (const service of services) {
-        envStore.services.set(service.service_name, service.env);
-      }
-      if (!envStore.services.has("gateway")) {
-        envStore.services.set("gateway", {
-          api_base_path: "",
-          ws_server_url: null,
-        });
-      }
-    });
-    autorun(() => {
-      i18nStore.setLanguage(localeStore.currentLocale);
-    });
-  },
-};
+  init,
+} satisfies SaltboxModule;
