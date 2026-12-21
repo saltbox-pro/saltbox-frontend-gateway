@@ -1,7 +1,7 @@
 import { HddOutlined } from "@ant-design/icons";
 import {
   ProxyBalancingStrategy,
-  ServiceSchemaOutput,
+  type ServiceSchemaOutput,
   ServiceSchemaOutputTypeEnum,
 } from "@saltbox/saltbox-gateway-api-client";
 import { Card, List, Select, Tag, Typography } from "antd";
@@ -47,7 +47,7 @@ export type ServiceCardProps = {
   onChangeBalancing: (
     service: ServiceSchemaOutput,
     strategy: ProxyBalancingStrategy
-  ) => void | Promise<unknown>;
+  ) => Promise<unknown>;
   isChangeBalancingLoading?: boolean;
 };
 
@@ -63,7 +63,12 @@ export const ServiceCard = ({
 
   return (
     <List.Item>
-      <Card className={`${styles.card} ${styles.cardClickable}`} onClick={() => onDetails(service)}>
+      <Card
+        className={`${styles.card} ${styles.cardClickable}`}
+        onClick={() => {
+          onDetails(service);
+        }}
+      >
         <div className={styles.cardHeader}>
           <div className={styles.cardTitleRow}>
             <div className={styles.cardTitle}>
@@ -112,7 +117,9 @@ export const ServiceCard = ({
           <div
             className={styles.cardBalancing}
             role="presentation"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
           >
             <Typography.Text type="secondary" className={styles.cardBalancingLabel}>
               {t("general.balancing")}:{" "}

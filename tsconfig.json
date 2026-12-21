@@ -4,6 +4,7 @@
     "target": "es2022",
     "lib": ["es2022", "dom"],
     "jsx": "react-jsx",
+    "strict": true,
     "experimentalDecorators": true,
     "moduleResolution": "node",
     "declaration": true,

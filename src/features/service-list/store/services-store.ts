@@ -1,6 +1,16 @@
 import { createLoader } from "@saltbox/saltbox-frontend-common";
-import { ProxyBalancingStrategy, ServiceSchemaOutput } from "@saltbox/saltbox-gateway-api-client";
-import { action, computed, makeObservable, observable, ObservableSet, runInAction } from "mobx";
+import type {
+  ProxyBalancingStrategy,
+  ServiceSchemaOutput,
+} from "@saltbox/saltbox-gateway-api-client";
+import {
+  action,
+  computed,
+  makeObservable,
+  observable,
+  runInAction,
+  type ObservableSet,
+} from "mobx";
 
 import { apiGatewayStore } from "@shared/api";
 
@@ -20,8 +30,9 @@ export class ServicesStore {
     run: () => apiGatewayStore.discoveryApi?.getServicesApiDiscoveryServicesGet(),
     onSuccess: (serv) => {
       this.services = serv;
-      this.selectedService = this.selectedService
-        ? (serv.find((s) => s.name === this.selectedService!.name) ?? null)
+      const selectedName = this.selectedService?.name;
+      this.selectedService = selectedName
+        ? (serv.find((s) => s.name === selectedName) ?? null)
         : null;
     },
   });

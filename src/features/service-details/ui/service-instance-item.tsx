@@ -1,7 +1,7 @@
 import { GlobalOutlined } from "@ant-design/icons";
-import { ServiceInstanceOutput } from "@saltbox/saltbox-gateway-api-client";
+import type { ServiceInstanceOutput } from "@saltbox/saltbox-gateway-api-client";
 import { Badge, Button, Collapse, Flex, Popconfirm, Tag, Typography } from "antd";
-import { TFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 import styles from "./service-instance-item.module.css";
@@ -33,7 +33,7 @@ const formatRelativeTime = (timestamp: number, t: TFunction): string => {
 type ServiceInstanceItemProps = {
   instance: ServiceInstanceOutput;
   isOnly: boolean;
-  onDelete: () => void | Promise<unknown>;
+  onDelete: () => Promise<unknown>;
   isDeleting?: boolean;
 };
 
@@ -45,6 +45,7 @@ export const ServiceInstanceItem = ({
 }: ServiceInstanceItemProps) => {
   const { t } = useTranslation();
   const { t: tCommon } = useTranslation("common");
+  const endpoints = instance.endpoints ?? [];
 
   return (
     <div className={styles.instanceCard}>
@@ -59,7 +60,7 @@ export const ServiceInstanceItem = ({
               </div>
             </div>
           </div>
-          {instance.last_check && (
+          {!!instance.last_check && (
             <div className={styles.instanceTimestamp}>
               {t("general.last-check")}: {new Date(instance.last_check * 1000).toLocaleString()}
               <span className={styles.instanceRelativeTime}>
@@ -67,7 +68,7 @@ export const ServiceInstanceItem = ({
               </span>
             </div>
           )}
-          {instance.last_healthy && (
+          {!!instance.last_healthy && (
             <div className={styles.instanceTimestamp}>
               {t("general.last-healthy")}: {new Date(instance.last_healthy * 1000).toLocaleString()}
               <span className={styles.instanceRelativeTime}>
@@ -115,20 +116,20 @@ export const ServiceInstanceItem = ({
         </div>
       </div>
 
-      {(instance.endpoints?.length ?? 0) > 0 && (
+      {endpoints.length > 0 && (
         <Collapse
           size="small"
           className={styles.endpointsCollapse}
           items={[
             {
               key: "endpoints",
-              label: t("general.endpoints-count", { count: instance.endpoints!.length }),
+              label: t("general.endpoints-count", { count: endpoints.length }),
               children: (
                 <div className={styles.endpointsSectionList}>
-                  {instance.endpoints!.map((endpoint, idx) => (
+                  {endpoints.map((endpoint) => (
                     <Tag
                       color={METHOD_COLORS[endpoint.method.toUpperCase()] ?? "default"}
-                      key={idx}
+                      key={`${endpoint.method}:${endpoint.path}`}
                       className={styles.endpointItem}
                     >
                       <div className={styles.endpointTopRow}>
@@ -149,7 +150,7 @@ export const ServiceInstanceItem = ({
                       {endpoint.description && (
                         <div className={styles.endpointDescription}>{endpoint.description}</div>
                       )}
-                      {(endpoint.opa_config?.x_opa_action || endpoint.opa_config?.x_opa_policy) && (
+                      {(endpoint.opa_config.x_opa_action || endpoint.opa_config.x_opa_policy) && (
                         <div className={styles.endpointOpa}>
                           <Typography.Text className={styles.endpointOpaLabel}>
                             OPA:

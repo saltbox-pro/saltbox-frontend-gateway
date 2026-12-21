@@ -8,17 +8,23 @@ import React from "react";
 import ReactDOMClient from "react-dom/client";
 import singleSpaReact from "single-spa-react";
 
-import Root from "@/root.component";
 import { envStore } from "@shared/config";
 import { i18nStore } from "@shared/i18n";
 import { appStore } from "@shared/stores";
+import Root from "@/root.component";
 
 const lifecycles = singleSpaReact({
   React,
   ReactDOMClient,
   rootComponent: Root,
   errorBoundary: createSingleSpaErrorBoundary("Gateway"),
-  domElementGetter: () => document.getElementById("app-container"),
+  domElementGetter: () => {
+    const element = document.getElementById("app-container");
+    if (!element) {
+      throw new Error('DOM element "#app-container" not found');
+    }
+    return element;
+  },
 });
 
 const init: HostModuleInit = (authStore, services, localeStore, pluginsStore) => {

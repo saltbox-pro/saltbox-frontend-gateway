@@ -2,7 +2,7 @@ import { HddOutlined, NodeIndexOutlined } from "@ant-design/icons";
 import { InfoDescriptions, Modal, SettingsDropdown } from "@saltbox/saltbox-frontend-common";
 import {
   ProxyBalancingStrategy,
-  ServiceSchemaOutput,
+  type ServiceSchemaOutput,
   ServiceSchemaOutputTypeEnum,
 } from "@saltbox/saltbox-gateway-api-client";
 import { Button, List, Tag, Typography } from "antd";
@@ -43,8 +43,8 @@ type ServiceDetailsModalProps = {
   service: ServiceSchemaOutput;
   onClose: () => void;
   onToggle: (service: ServiceSchemaOutput) => void;
-  onDelete: (service: ServiceSchemaOutput) => void | Promise<unknown>;
-  onDeleteInstance: (service: ServiceSchemaOutput, instanceId: string) => void | Promise<unknown>;
+  onDelete: (service: ServiceSchemaOutput) => Promise<unknown>;
+  onDeleteInstance: (service: ServiceSchemaOutput, instanceId: string) => Promise<unknown>;
   isToggleLoading?: boolean;
   isDeleteServiceLoading?: boolean;
   isInstanceDeleting?: (instanceId: string) => boolean;
@@ -56,13 +56,14 @@ export const ServiceDetailsModal = ({
   onToggle,
   onDelete,
   onDeleteInstance,
-  isToggleLoading,
-  isDeleteServiceLoading,
+  isToggleLoading = false,
+  isDeleteServiceLoading = false,
   isInstanceDeleting,
 }: ServiceDetailsModalProps) => {
   const { t } = useTranslation();
   const { t: tCommon } = useTranslation("common");
   const [modal, contextHolder] = Modal.useModal();
+  const isServiceActionPending = isToggleLoading || isDeleteServiceLoading;
 
   const basicInfoItems = [
     {
@@ -122,21 +123,23 @@ export const ServiceDetailsModal = ({
             <Typography.Text strong>{t("general.basic-info")}</Typography.Text>
             <SettingsDropdown
               placement="bottomRight"
-              loading={isToggleLoading || isDeleteServiceLoading}
+              loading={isServiceActionPending}
               menu={{
                 items: [
                   {
                     key: "toggle",
                     label: service.enabled ? tCommon("actions.disable") : tCommon("actions.enable"),
                     className: styles.sectionTitleActionsToggle,
-                    disabled: isToggleLoading || isDeleteServiceLoading,
-                    onClick: () => onToggle(service),
+                    disabled: isServiceActionPending,
+                    onClick: () => {
+                      onToggle(service);
+                    },
                   },
                   {
                     key: "delete",
                     label: t("general.delete-service"),
                     className: styles.sectionTitleActionsDelete,
-                    disabled: isToggleLoading || isDeleteServiceLoading,
+                    disabled: isServiceActionPending,
                     onClick: () => {
                       modal.confirm({
                         title: t("general.delete-service"),

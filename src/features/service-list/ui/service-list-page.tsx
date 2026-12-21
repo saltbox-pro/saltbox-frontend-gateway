@@ -6,7 +6,10 @@ import {
   notify,
   runMutation,
 } from "@saltbox/saltbox-frontend-common";
-import { ProxyBalancingStrategy, ServiceSchemaOutput } from "@saltbox/saltbox-gateway-api-client";
+import type {
+  ProxyBalancingStrategy,
+  ServiceSchemaOutput,
+} from "@saltbox/saltbox-gateway-api-client";
 import { Button, List } from "antd";
 import { observer } from "mobx-react";
 import { useCallback, useEffect, useState } from "react";
@@ -124,7 +127,9 @@ export const ServiceListPage = observer(() => {
             type="primary"
             icon={<SyncOutlined />}
             loading={store.isLoading}
-            onClick={() => store.loadServices()}
+            onClick={() => {
+              store.loadServices();
+            }}
           >
             {tCommon("actions.refresh")}
           </Button>
@@ -149,7 +154,9 @@ export const ServiceListPage = observer(() => {
         {selectedService && (
           <ServiceDetailsModal
             service={selectedService}
-            onClose={() => store.setSelectedService(null)}
+            onClose={() => {
+              store.setSelectedService(null);
+            }}
             onToggle={handleToggle}
             onDelete={handleDeleteService}
             onDeleteInstance={handleDeleteInstance}

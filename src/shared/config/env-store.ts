@@ -1,5 +1,5 @@
 import type { HostServiceEnv } from "@saltbox/saltbox-frontend-common";
-import { makeObservable, observable, ObservableMap } from "mobx";
+import { makeObservable, type ObservableMap, observable } from "mobx";
 
 export class EnvStore {
   @observable isLoading: boolean;
