@@ -1,4 +1,10 @@
-import { HddOutlined, NodeIndexOutlined } from "@ant-design/icons";
+import {
+  CaretRightOutlined,
+  DeleteOutlined,
+  HddOutlined,
+  NodeIndexOutlined,
+  StopOutlined,
+} from "@ant-design/icons";
 import { InfoDescriptions, Modal, SettingsDropdown } from "@saltbox/saltbox-frontend-common";
 import {
   ProxyBalancingStrategy,
@@ -63,6 +69,7 @@ export const ServiceDetailsModal = ({
   const { t } = useTranslation();
   const { t: tCommon } = useTranslation("common");
   const [modal, contextHolder] = Modal.useModal();
+  const serviceName = service.title || service.name;
   const isServiceActionPending = isToggleLoading || isDeleteServiceLoading;
 
   const basicInfoItems = [
@@ -106,7 +113,7 @@ export const ServiceDetailsModal = ({
         title={
           <span className={styles.modalTitle}>
             <HddOutlined />
-            {service.title || service.name}
+            {serviceName}
           </span>
         }
         open
@@ -129,7 +136,8 @@ export const ServiceDetailsModal = ({
                   {
                     key: "toggle",
                     label: service.enabled ? tCommon("actions.disable") : tCommon("actions.enable"),
-                    className: styles.sectionTitleActionsToggle,
+                    icon: service.enabled ? <StopOutlined /> : <CaretRightOutlined />,
+                    danger: service.enabled,
                     disabled: isServiceActionPending,
                     onClick: () => {
                       onToggle(service);
@@ -137,20 +145,26 @@ export const ServiceDetailsModal = ({
                   },
                   {
                     key: "delete",
-                    label: t("general.delete-service"),
-                    className: styles.sectionTitleActionsDelete,
+                    label: tCommon("actions.delete"),
+                    icon: <DeleteOutlined />,
+                    danger: true,
                     disabled: isServiceActionPending,
                     onClick: () => {
                       modal.confirm({
                         title: t("general.delete-service"),
                         icon: null,
-                        content: t("general.are-you-sure-delete-service"),
-                        okText: tCommon("actions.delete"),
-                        okType: "danger",
-                        okButtonProps: {
-                          danger: true,
-                          type: "primary",
-                        },
+                        content: (
+                          <>
+                            <Typography.Paragraph>
+                              {t("general.delete-service-consequences")}
+                            </Typography.Paragraph>
+                            <Typography.Text>
+                              {t("general.delete-service-question", { name: serviceName })}
+                            </Typography.Text>
+                          </>
+                        ),
+                        okText: tCommon("actions.confirm"),
+                        okButtonProps: { danger: true },
                         cancelText: tCommon("actions.cancel"),
                         onOk() {
                           return onDelete(service);

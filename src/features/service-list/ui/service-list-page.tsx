@@ -10,7 +10,7 @@ import type {
   ProxyBalancingStrategy,
   ServiceSchemaOutput,
 } from "@saltbox/saltbox-gateway-api-client";
-import { Button, List } from "antd";
+import { Button, List, Typography } from "antd";
 import { observer } from "mobx-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -58,13 +58,26 @@ export const ServiceListPage = observer(() => {
 
   const handleToggle = useCallback(
     (service: ServiceSchemaOutput) => {
+      const name = service.title || service.name;
       modal.confirm({
         title: service.enabled ? t("general.disable-service") : t("general.enable-service"),
         icon: null,
-        content: service.enabled
-          ? t("general.are-you-sure-disable-service")
-          : t("general.are-you-sure-enable-service"),
+        content: (
+          <>
+            <Typography.Paragraph>
+              {service.enabled
+                ? t("general.disable-service-consequences")
+                : t("general.enable-service-consequences")}
+            </Typography.Paragraph>
+            <Typography.Text>
+              {service.enabled
+                ? t("general.disable-service-question", { name })
+                : t("general.enable-service-question", { name })}
+            </Typography.Text>
+          </>
+        ),
         okText: tCommon("actions.confirm"),
+        okButtonProps: { danger: service.enabled },
         cancelText: tCommon("actions.cancel"),
         onOk() {
           return runMutation({
